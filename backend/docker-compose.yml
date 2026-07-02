@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: .
+    container_name: lexverify-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./embeddings:/app/embeddings
+    environment:
+      CHROMA_DB_PATH: /app/embeddings/chroma_db
+      EMBED_MODEL: all-MiniLM-L6-v2
+      DEVICE: cpu
+      GEMINI_API_KEYS: ${GEMINI_API_KEYS}
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
