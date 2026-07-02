@@ -1,0 +1,8 @@
+# vector db
+**/chroma_db/
+*.sqlite3
+*.bin
+*.pickle
+
+# node
+**/node_modules/
